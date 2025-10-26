@@ -21,11 +21,9 @@ import Perfil from './pages/Perfil';
 
 function AppLayout() {
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+        <div className="app-layout">
             <NavBar />
-            <main style={{ flex: 1 }}>
-                <Outlet />
-            </main>
+            <main className="app-main"><Outlet /></main>
             <Footer />
         </div>
     );
@@ -39,15 +37,18 @@ export default function App() {
                     
                     <Route path="/login" element={<Login />} />
                     <Route path="/register" element={<Register />} />
-                    <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/diario" element={<Diario />} />
-                        <Route path="/tecnicas" element={<Tecnicas />} />
-                        <Route path="/chat" element={<Chat />} />
-                        <Route path="/recursos" element={<Recursos />} />
-                        <Route path="/emergencia" element={<Emergencia />} />
-                        <Route path="/perfil" element={<Perfil />} />
-                        <Route path="*" element={<Home />} />
+
+                    <Route element={<AppLayout />}>
+                        <Route element={<ProtectedRoute />}>
+                            <Route path="/" element={<Home />} />
+                            <Route path="/diario" element={<Diario />} />
+                            <Route path="/tecnicas" element={<Tecnicas />} />
+                            <Route path="/chat" element={<Chat />} />
+                            <Route path="/recursos" element={<Recursos />} />
+                            <Route path="/emergencia" element={<Emergencia />} />
+                            <Route path="/perfil" element={<Perfil />} />
+                            <Route path="*" element={<Home />} />
+                        </Route>
                     </Route>
                 </Routes>
             </Router>

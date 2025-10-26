@@ -3,7 +3,7 @@ import { Card, ListGroup } from 'react-bootstrap';
 
 export default function Emergencia() {
   return (
-    <div className="container">
+    <div className="container page-container">
       
       <Card style={{borderColor: '#dc3545', borderWidth: '2px'}} className="p-3">
         <Card.Body>

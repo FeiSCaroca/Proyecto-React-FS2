@@ -10,7 +10,6 @@
 
 *{box-sizing:border-box}
 html,body{
-  height:100%;
   margin:0;
   font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
 }
@@ -18,12 +17,29 @@ body{
   background:var(--bg);
   color:var(--text);
 }
-body { padding-top: 70px; }
 
 .container{
   max-width:1000px;
   margin:20px auto;
   padding:20px;
+}
+
+.page-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Layout principal de la aplicación */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1; /* Ocupa todo el espacio disponible */
+  padding-top: 70px; /* Espacio para la barra de navegación fija */
 }
 .card{
   background:var(--card);
@@ -162,7 +178,7 @@ body { padding-top: 70px; }
   .navbar-collapse {
     margin-top: 0.5rem;
   }
-  body { padding-top: 56px; }
+  .app-main { padding-top: 56px; } /* Ajusta el padding para navbar colapsado */
 }
 
 .list-group-item-action:hover {

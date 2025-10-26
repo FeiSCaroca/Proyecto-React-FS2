@@ -23,7 +23,7 @@ export default function Inicio() {
 
     return (
         
-        <div className="container">
+        <div className="container page-container">
             <div className="card card-compact"> 
                 <h2 id="greeting">Hola, {userName} 👋</h2>
                 <p id="dailyQuote" className="small-muted">{dailyQuote}</p>
@@ -46,6 +46,10 @@ export default function Inicio() {
                 <Link className="card card-compact" to="/recursos">
                     <h4>📚 Recursos</h4>
                     <p className="small-muted">Artículos y ejercicios</p>
+                </Link>
+                <Link className="card card-compact" to="/emergencia">
+                    <h4>🚨 Emergencia</h4>
+                    <p className="small-muted">Contactos de ayuda inmediata</p>
                 </Link>
             </div>
         </div>

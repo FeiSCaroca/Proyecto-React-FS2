@@ -15,17 +15,22 @@ const usuarioAdmin = {
 
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true); // Estado para saber si estamos cargando la sesión
 
     
     useEffect(() => {
-        const raw = localStorage.getItem(SESSION_KEY);
-        if (raw) {
-            try {
-                setUser(JSON.parse(raw));
-            } catch (e) {
-                console.error("No se pudo cargar la sesión", e);
-                localStorage.removeItem(SESSION_KEY);
+        try {
+            const raw = localStorage.getItem(SESSION_KEY);
+            if (raw) {
+                try {
+                    setUser(JSON.parse(raw));
+                } catch (e) {
+                    console.error("No se pudo cargar la sesión", e);
+                    localStorage.removeItem(SESSION_KEY);
+                }
             }
+        } finally {
+            setLoading(false); // Terminamos de cargar, haya o no sesión
         }
     }, []);
 
@@ -234,7 +239,7 @@ export function AuthProvider({ children }) {
         });
     };
 
-    const value = { user, register, login, logout, updateProfile };
+    const value = { user, loading, register, login, logout, updateProfile };
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
